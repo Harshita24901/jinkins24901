@@ -38,9 +38,6 @@ pipeline {
         }
 
         stage('Terraform Destroy') {
-            when {
-                expression { params.ACTION == 'destroy' }
-            }
             steps {
                 sh 'terraform destroy -auto-approve'
             }
