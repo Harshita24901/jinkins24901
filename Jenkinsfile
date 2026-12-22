@@ -51,7 +51,7 @@ pipeline {
                 expression { params.ACTION == 'destroy' }
             }
             steps {
-                sh 'terraform destroy -auto-approve'
+                sh 'terraform destroy -auto-approve tfplan'
             }
         }
     }
