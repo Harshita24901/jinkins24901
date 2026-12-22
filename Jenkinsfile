@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     parameters {
+        choice(name: 'ACTION', choices: ['apply', 'destroy', 'plan'], description: 'Terraform action to run')
         string(name: 'TARGET', defaultValue: 'dev', description: 'Environment value')
         choice(name: 'LEVEL', choices: ['quick', 'full'], description: 'How much to run')
         booleanParam(name: 'Fail_on_purpose', defaultValue: false, description: 'Fail the build')
