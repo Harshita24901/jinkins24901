@@ -11,14 +11,14 @@ pipeline {
 
         stage('Terraform Init') {
             steps {
-                bat 'terraform init'
+                sh 'terraform init'
             }
         }
 
         stage('Terraform Validate & Plan') {
             steps {
-                bat 'terraform validate'
-                bat 'terraform plan -out=tfplan'
+                sh 'terraform validate'
+                sh 'terraform plan -out=tfplan'
             }
         }
 
@@ -27,7 +27,7 @@ pipeline {
                 expression { params.ACTION == 'apply' }
             }
             steps {
-                bat 'terraform apply -auto-approve tfplan'
+                sh 'terraform apply -auto-approve tfplan'
             }
         }
 
@@ -36,7 +36,7 @@ pipeline {
                 expression { params.ACTION == 'destroy' }
             }
             steps {
-                bat 'terraform destroy -auto-approve'
+                sh 'terraform destroy -auto-approve'
             }
         }
     }
