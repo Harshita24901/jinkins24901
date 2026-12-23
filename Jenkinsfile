@@ -46,9 +46,7 @@ pipeline {
         stage('docker'){
             steps{
                 sh '''
-                docker build -t harshita.1.0 .
-                kind load docker-image harshita.1.0 --name class
-                kubectl run harshita-pod harshita.1.0 .
+                docker images
                 '''
             }
         }
